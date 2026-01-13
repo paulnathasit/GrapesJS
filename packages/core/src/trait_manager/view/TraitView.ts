@@ -261,7 +261,7 @@ export default class TraitView extends View<Trait> {
   }
 
   render() {
-    const { $el, pfx, ppfx, model } = this;
+    const { $el, pfx, ppfx, model, config } = this;
     const { type, id } = model.attributes;
     const hasLabel = this.hasLabel && this.hasLabel();
     const cls = `${pfx}trait`;
@@ -277,7 +277,8 @@ export default class TraitView extends View<Trait> {
             : ''
         }
       </div>
-    </div>`;
+    </div>
+    `;
     $el.empty().append(tmpl);
     hasLabel && this.renderLabel();
     this.renderField();
